@@ -1,0 +1,37 @@
+import pandas as pd, sys
+pd.set_option('display.width',250)
+x=pd.read_excel(sys.argv[1],sheet_name=None)
+I=x['Sponsor interactions']; print('interactions raw',len(I),'dedup',I.interaction_id.nunique(), 'exact dup', I.duplicated().sum())
+I=I.drop_duplicates('interaction_id')
+Q=x['Brand qualification'].drop_duplicates('history_id'); print('qual hist',len(x['Brand qualification']),len(Q))
+H=x['Opportunity history'].drop_duplicates('history_id'); print('opp hist',len(x['Opportunity history']),len(H))
+O=x['Partner opportunities']; print('opps',len(O),O.opportunity_id.nunique())
+print(I.groupby(['event_type','outcome']).size())
+# latest states
+ql=Q.sort_values('effective_at').groupby('brand_id').tail(1)
+print('latest qual\n',ql.qualification_status.value_counts())
+hl=H.sort_values('effective_at').groupby('opportunity_id').tail(1)
+print('latest stage\n',hl.groupby('stage').agg(n=('opportunity_id','count'),prop=('proposed_value_inr','sum'),conf=('confirmed_value_inr','sum')))
+hl=hl.merge(O[['opportunity_id','support_type','sponsor_campaign_id','originating_campaign_name']],on='opportunity_id')
+print(hl.groupby(['originating_campaign_name']).agg(n=('opportunity_id','count'),won=('stage',lambda s:(s=='partner_confirmed').sum()),conf=('confirmed_value_inr','sum'),prop=('proposed_value_inr','sum')))
+print(hl.groupby('support_type').agg(n=('opportunity_id','count'),won=('stage',lambda s:(s=='partner_confirmed').sum()),conf=('confirmed_value_inr','sum')))
+w=hl[hl.stage=='partner_confirmed']; print('won deal sizes',w.confirmed_value_inr.describe())
+print('all proposed',hl.proposed_value_inr.describe())
+# per campaign funnel
+B=x['Brands']
+for c,g in I.groupby('campaign_name'):
+    brands=g.brand_id.nunique(); touched=g[g.event_type.isin(['outreach_sent','introduction_received','web_inbound'])].brand_id.nunique()
+    rep=g[g.event_type=='replied']; pos=rep[rep.outcome=='positive'].brand_id.nunique()
+    mt=g[(g.event_type=='meeting_held')].brand_id.nunique()
+    att=g[g.event_type.isin(['outreach_sent'])].attempt_id.nunique()
+    print(f'{c:28s} brands{brands:4d} attempts_sent{att:4d} replied_brands{rep.brand_id.nunique():4d} pos{pos:4d} meet_held{mt:4d} optout{(g.event_type=="opt_out").sum()}')
+qq=ql.groupby('sponsor_campaign_id').qualification_status.value_counts().unstack(fill_value=0); print(qq)
+print(B.industry.value_counts())
+print(hl.merge(B[['brand_id','industry']],on='brand_id').groupby('industry').agg(n=('opportunity_id','count'),won=('stage',lambda s:(s=='partner_confirmed').sum()),conf=('confirmed_value_inr','sum')))
+print(x['Targets'].to_string())
+# time: days from opp created to confirmed
+fc=H[H.stage=='partner_confirmed'].groupby('opportunity_id').effective_at.min()
+d=(fc-O.set_index('opportunity_id').created_at).dropna().dt.days; print('days to close',d.describe())
+print('confirm dates', fc.sort_values().dt.date.value_counts().sort_index().cumsum().tail(10))
+print(H.stage.value_counts())
+print(I.occurred_at.min(), I.occurred_at.max())

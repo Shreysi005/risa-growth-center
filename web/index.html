@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsorship Growth Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: newsroom-desk command center; the finding first, then the levers.
+   IDEA: an annual-report spread that you can edit live.
+   PICTURE: the sponsor funnel as solid vermilion bars, the goal line as a black rule.
+   COLOUR and TYPE: white, ink, vermilion #ff4a1c; Sofia Sans Condensed + Instrument Sans.
+   LAYOUT: main board left, AI analyst docked right; stacks under 1000px. */
+:root{--bg:#fff;--ink:#121212;--mut:#5f5f5f;--line:#e4e4e4;--soft:#f6f5f3;--acc:#ff4a1c;--acc2:#ffe3d9;--ok:#0b7a4b;--warn:#b26b00;--bad:#c0261a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Sofia Sans Condensed",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(26px,3vw,38px)}h2{font-size:24px;margin:0 0 10px}h3{font-size:18px}
+button,input,select,textarea{font:inherit;font-size:15px}
+button{cursor:pointer;border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:6px;padding:8px 14px;min-height:40px}
+button.ghost{background:transparent;color:var(--ink)}button.acc{background:var(--acc);border-color:var(--acc)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+input,select,textarea{border:1px solid #bdbdbd;border-radius:6px;padding:7px 9px;background:#fff;color:var(--ink);min-height:38px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding:18px max(3vw,14px) 12px;border-bottom:3px solid var(--ink)}
+header p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.snap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(3vw,14px);border-bottom:1px solid var(--line)}
+nav button{background:none;color:var(--mut);border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 12px 9px;flex:none;font-weight:600}
+nav button.on{color:var(--ink);border-color:var(--acc)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 420px;align-items:start}
+main{padding:20px max(3vw,14px) 60px}
+aside{position:sticky;top:0;height:100vh;border-left:3px solid var(--ink);display:flex;flex-direction:column;background:var(--soft)}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:relative;height:80vh;border-left:0;border-top:3px solid var(--ink)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:22px}
+.kpi{border-top:3px solid var(--ink);padding:10px 2px}
+.kpi .big{font-size:clamp(28px,3vw,40px)}.kpi small{display:block;color:var(--mut);font-size:13px}
+.kpi .lab{font-weight:600;font-size:13px}
+.meter{height:8px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--acc)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.funnel .row{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.funnel .bar{height:24px;background:var(--acc);border-radius:2px}
+.funnel .conv{color:var(--mut);font-size:12px;text-align:right;white-space:nowrap}
+@media(max-width:520px){.funnel .row{grid-template-columns:110px minmax(0,1fr) 54px}}
+.note{background:var(--soft);border-left:4px solid var(--acc);padding:12px 14px;margin:14px 0;font-size:14px}
+.note ul{margin:6px 0 0;padding-left:18px}
+.scroll{overflow-x:auto}
+.wide td:first-child{min-width:170px}.wide td.rec{min-width:170px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mut);border-bottom:2px solid var(--ink);padding:8px 6px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:7px 6px;vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td input,td select{min-height:34px;padding:4px 6px;font-size:14px}td input[type=number]{width:110px}
+.chip{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.scale{background:#dff3e8;color:var(--ok)}.stop{background:#fde0dc;color:var(--bad)}.keep{background:#eee;color:#333}.change{background:#fff0d6;color:var(--warn)}.insufficient{background:#eee;color:#666}
+.card{border:1px solid var(--line);border-top:3px solid var(--ink);padding:14px;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.rules{font-size:13px;display:grid;gap:4px;margin-top:8px}.rules b{display:inline-block;width:54px}
+form.inline{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:10px 0 18px}
+form.inline label{display:grid;gap:2px;font-size:12px;color:var(--mut)}
+.muted{color:var(--mut)}.sim{font-size:12px;color:var(--mut)}
+.fig{position:relative;height:220px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+#chatlog{flex:1;overflow-y:auto;padding:14px}
+.msg{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.msg.user{background:var(--ink);color:#fff;border-color:var(--ink);margin-left:40px}
+.msg p{margin:0 0 6px}.msg ul{margin:4px 0;padding-left:18px}
+.msg details{margin-top:6px;font-size:12px;color:var(--mut)}.msg pre{white-space:pre-wrap;font-size:11px;background:var(--soft);padding:6px;margin:4px 0}
+.act{border:2px dashed var(--acc);border-radius:8px;padding:8px;margin-top:8px;background:#fff8f5}
+.act .btns{display:flex;gap:6px;margin-top:6px}
+.chathead{padding:14px 14px 8px;border-bottom:1px solid var(--line)}
+.sugs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sugs button{font-size:12px;min-height:30px;padding:4px 9px;background:#fff;color:var(--ink);border-color:#bbb}
+#chatform{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}#chatform textarea{flex:1;resize:none;height:44px;font-size:16px}
+.toast{position:fixed;bottom:18px;left:18px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:6px;display:none;z-index:9}
+.hidden{display:none}
+@media(prefers-reduced-motion:no-preference){.funnel .bar,.meter i{transition:width .5s ease}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Sponsorship Growth Center</h1><p>Challenge B · sponsor cash before the fest · data: CampusFest 2025 sponsor dataset (fictional) + team plan</p></div>
+  <div class="snap"><label for="asof" class="muted" style="font-size:13px">Snapshot (end of day IST)</label><input type="date" id="asof" min="2025-01-15"><button class="ghost" id="latest">Latest</button></div>
+</header>
+<nav id="tabs"></nav>
+<div class="wrap">
+<main id="main"><p class="muted">Loading live data…</p></main>
+<aside>
+  <div class="chathead"><h3>AI Growth Analyst</h3><div class="sim">Gemini with read-only SQL over this app's live data. Actions need your confirmation.</div>
+    <div class="sugs" id="sugs"></div></div>
+  <div id="chatlog"></div>
+  <form id="chatform"><textarea id="q" placeholder="Ask about campaigns, pipeline, goals…" aria-label="Question"></textarea><button class="acc">Ask</button></form>
+</aside>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const API = "https://vorlxrecustosrfxeczg.supabase.co/functions/v1/api";
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr = (n) => { n = Number(n || 0); return n >= 100000 ? "₹" + (n / 100000).toFixed(n >= 1000000 ? 1 : 2) + "L" : "₹" + n.toLocaleString("en-IN"); };
+const pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "–";
+const STAGES = ["prospecting","contacted","proposal_sent","negotiating","partner_confirmed","lost","withdrawn"];
+const DECISIONS = ["scale","keep","change","stop"];
+const S = { tab: "overview", asof: "", d: null, camps: [], opps: [], inits: [], tasks: [], team: [], brands: [], changes: [], chat: [] };
+async function api(path, opt = {}) {
+  const r = await fetch(API + path, { ...opt, headers: { "Content-Type": "application/json" }, body: opt.body ? JSON.stringify(opt.body) : undefined });
+  const j = await r.json().catch(() => ({ error: "bad response" }));
+  if (!r.ok || j.error) throw new Error(j.error || r.status);
+  return j;
+}
+function toast(t) { const e = $("#toast"); e.textContent = t; e.style.display = "block"; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = "none", 2600); }
+async function load() {
+  try {
+    const [d, camps, opps, inits, tasks, team, changes] = await Promise.all([
+      api("/dashboard" + (S.asof ? "?as_of=" + S.asof : "")), api("/campaigns"), api("/opportunities"), api("/initiatives"), api("/tasks"), api("/team"), api("/changes")]);
+    Object.assign(S, { d, camps, opps, inits, tasks, team, changes });
+    if (!S.brands.length) S.brands = await api("/brands");
+    render();
+  } catch (e) { $("#main").innerHTML = `<p class="note">Could not load data: ${esc(e.message)}</p>`; }
+}
+const TABS = [["overview","Overview"],["campaigns","Campaigns"],["pipeline","Pipeline"],["bets","5 Bets"],["tasks","Tasks"],["activity","Activity"]];
+function renderTabs() { $("#tabs").innerHTML = TABS.map(([k, l]) => `<button data-tab="${k}" class="${S.tab === k ? "on" : ""}">${l}${k === "tasks" && S.d ? ` (${S.d.tasks.open})` : ""}</button>`).join(""); }
+function render() { renderTabs(); ({ overview, campaigns, pipeline, bets, tasks, activity })[S.tab](); }
+const owners = () => S.team.map((t) => t.owner_name);
+const opt = (arr, v) => arr.map((x) => `<option ${x === v ? "selected" : ""}>${esc(x)}</option>`).join("");
+
+function overview() {
+  const d = S.d, k = d.kpis, t = d.target || {};
+  const projected = Number(k.confirmed_value_inr) + Number(k.weighted_pipeline_inr);
+  const funnel = [["Brands researched", k.brands_in_research],["Brands contacted", k.brands_contacted],["Positive / intro", k.positive_brands],["Meeting held", k.meetings_held_brands],["Qualified", k.qualified_brands],["Opportunities", k.opportunities],["Reached proposal", k.proposals_reached],["Confirmed", k.confirmed_partnerships]];
+  const max = Math.max(...funnel.map((f) => f[1]), 1);
+  let worst = null;
+  funnel.forEach((f, i) => { if (i > 0 && funnel[i - 1][1] > 0) { const r = f[1] / funnel[i - 1][1]; if (!worst || r < worst.r) worst = { r, from: funnel[i - 1][0], to: f[0] }; } });
+  const cs = d.campaigns || [];
+  const scale = cs.filter((c) => c.recommendation === "scale"), stop = cs.filter((c) => c.recommendation === "stop");
+  const gapDeals = (t.confirmed_partnerships_goal || 0) - k.confirmed_partnerships;
+  $("#main").innerHTML = `
+  <h2>${k.confirmed_partnerships >= (t.confirmed_partnerships_goal||0) ? "On target" : `${gapDeals} partnerships short of the ${esc(t.target_version || "")} goal`}</h2>
+  <div class="kpis">
+    ${kpi("Confirmed value", inr(k.confirmed_value_inr), t.confirmed_value_goal_inr, k.confirmed_value_inr, `goal ${inr(t.confirmed_value_goal_inr)} (simulated)`)}
+    ${kpi("Confirmed partnerships", k.confirmed_partnerships, t.confirmed_partnerships_goal, k.confirmed_partnerships, `goal ${t.confirmed_partnerships_goal ?? "–"}`)}
+    ${kpi("Qualified brands", k.qualified_brands, t.qualified_brands_goal, k.qualified_brands, `goal ${t.qualified_brands_goal ?? "–"}`)}
+    ${kpi("Weighted open pipeline", inr(k.weighted_pipeline_inr), null, 0, `${inr(k.open_pipeline_inr)} face value × stage win rates`)}
+    ${kpi("Projected total", inr(projected), t.confirmed_value_goal_inr, projected, "confirmed + weighted pipeline")}
+    ${kpi("Cash-type vs in-kind", inr(k.confirmed_cash_type_inr), null, 0, `${inr(k.confirmed_in_kind_inr)} in-kind · not bank receipts`)}
+  </div>
+  <div class="grid2">
+    <section><h3>Brand funnel (distinct brands / opportunities)</h3><div class="funnel">
+      ${funnel.map((f, i) => `<div class="row"><span>${f[0]}</span><div class="bar" style="width:${Math.max(1, 100 * f[1] / max)}%"></div><span class="conv"><b>${f[1]}</b> ${i ? pct(f[1], funnel[i - 1][1]) : ""}</span></div>`).join("")}
+    </div></section>
+    <section><h3>Confirmed partnerships by week</h3><div class="fig" id="trend"></div><div class="sim">Black dashed line = current partnerships goal.</div></section>
+  </div>
+  <div class="note"><b>Diagnosis</b><ul>
+    <li>Biggest drop-off: <b>${esc(worst?.from)} → ${esc(worst?.to)}</b> (${Math.round(100 * (worst?.r || 0))}% pass through).</li>
+    <li>Scale: ${scale.map((c) => `<b>${esc(c.campaign_name)}</b> (${esc(c.recommendation_reason)})`).join(", ") || "none yet"}.</li>
+    <li>Stop / redesign: ${stop.map((c) => `<b>${esc(c.campaign_name)}</b> (${esc(c.recommendation_reason)})`).join(", ") || "none"}.</li>
+    ${new Date(d.cutoff) > new Date("2025-04-13T20:00:00+05:30") ? `<li><b>Note:</b> the 2025 fest ended on 13 Apr 2025, so the ${inr(k.open_pipeline_inr)} still open is stale. Treat it as lost unless re-qualified for the next fest.</li>` : ""}
+    <li>Projected total ${inr(projected)} vs value goal ${inr(t.confirmed_value_goal_inr)} → ${projected >= t.confirmed_value_goal_inr ? "goal reachable if pipeline converts at historical rates" : "gap of " + inr(t.confirmed_value_goal_inr - projected) + " even if pipeline converts at historical rates"}.</li>
+  </ul></div>
+  <div class="grid2"><section><h3>By owner</h3><div class="scroll"><table><tr><th>Owner</th><th class="n">Opps</th><th class="n">Confirmed</th><th class="n">Value</th><th class="n">Open</th></tr>
+    ${(d.owners || []).map((o) => `<tr><td>${esc(o.owner_name)}</td><td class="n">${o.opportunities}</td><td class="n">${o.confirmed}</td><td class="n">${inr(o.confirmed_inr)}</td><td class="n">${inr(o.open_inr)}</td></tr>`).join("")}</table></div></section>
+  <section><h3>By industry</h3><div class="scroll"><table><tr><th>Industry</th><th class="n">Opps</th><th class="n">Confirmed</th><th class="n">Value</th></tr>
+    ${(d.industries || []).map((o) => `<tr><td>${esc(o.industry)}</td><td class="n">${o.opportunities}</td><td class="n">${o.confirmed}</td><td class="n">${inr(o.confirmed_inr)}</td></tr>`).join("")}</table></div></section></div>
+  <p class="sim">Confirmed value is a reported amount, not cash received. Budgets and value goals are simulated planning numbers. Snapshot: ${esc(d.as_of)}.</p>`;
+  drawTrend();
+}
+function kpi(l, v, goal, actual, sub) {
+  const m = goal ? `<div class="meter"><i style="width:${Math.min(100, 100 * actual / goal)}%"></i></div>` : "";
+  return `<div class="kpi"><div class="lab">${l}</div><div class="big">${v}</div>${m}<small>${esc(sub)}</small></div>`;
+}
+function drawTrend() {
+  const box = $("#trend"); if (!box) return;
+  const pts = S.d.trend || [], goal = S.d.target?.confirmed_partnerships_goal || 0;
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight, p = 28, maxY = Math.max(goal, ...pts.map((x) => x.confirmed), 1);
+    const X = (i) => p + (W - 2 * p) * i / Math.max(1, pts.length - 1), Y = (v) => H - p - (H - 2 * p) * v / maxY;
+    const line = pts.map((x, i) => `${i ? "L" : "M"}${X(i)},${Y(x.confirmed)}`).join("");
+    const labs = pts.map((x, i) => (i % (W < 520 ? 4 : 2) === 0) ? `<text x="${X(i)}" y="${H - 8}" font-size="11" text-anchor="middle" fill="#5f5f5f">${x.week_end.slice(5)}</text>` : "").join("");
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><line x1="${p}" x2="${W - p}" y1="${Y(goal)}" y2="${Y(goal)}" stroke="#121212" stroke-dasharray="5 4"/><text x="${W - p}" y="${Y(goal) - 5}" font-size="11" text-anchor="end">goal ${goal}</text>
+      <path d="${line} L${X(pts.length - 1)},${Y(0)} L${X(0)},${Y(0)}Z" fill="#ffe3d9"/><path d="${line}" fill="none" stroke="#ff4a1c" stroke-width="3"/>
+      ${pts.length ? `<text x="${X(pts.length - 1)}" y="${Y(pts[pts.length - 1].confirmed) - 8}" font-size="13" font-weight="700" text-anchor="end">${pts[pts.length - 1].confirmed}</text>` : ""}${labs}</svg>`;
+  };
+  draw(); if (window._ro) window._ro.disconnect(); window._ro = new ResizeObserver(draw); window._ro.observe(box);
+}
+function campaigns() {
+  const cs = S.d.campaigns || [];
+  $("#main").innerHTML = `<h2>Campaign performance and decisions</h2>
+  <p class="muted">Rule: stop if ≥5 opportunities and 0 confirmed · scale if win rate ≥50% · keep 25–50% · change below 25%. You set the final decision.</p>
+  <div class="scroll"><table class="wide"><tr><th>Campaign</th><th class="n">Brands</th><th class="n">Positive</th><th class="n">Meetings</th><th class="n">Qualified</th><th class="n">Opps</th><th class="n">Won</th><th class="n">Win %</th><th class="n">Value</th><th class="n">Weighted open</th><th class="n">Budget*</th><th class="n">₹ per ₹1</th><th>Data says</th><th>Decision</th><th>Note</th><th></th></tr>
+  ${cs.map((c) => `<tr data-id="${esc(c.sponsor_campaign_id)}"><td><b>${esc(c.campaign_name)}</b><br><span class="sim">${esc(c.channel)} · ${esc(c.owner_name)}</span></td>
+    <td class="n">${c.brands_touched}</td><td class="n">${c.positive_brands}</td><td class="n">${c.meetings_held_brands}</td><td class="n">${c.qualified_brands}</td><td class="n">${c.opportunities}</td><td class="n">${c.confirmed}</td>
+    <td class="n">${c.opp_win_rate == null ? "–" : Math.round(c.opp_win_rate * 100) + "%"}</td><td class="n">${inr(c.confirmed_value_inr)}</td><td class="n">${inr(c.weighted_pipeline_inr)}</td>
+    <td class="n"><input type="number" class="bud" value="${Number(c.budget_inr)}" step="5000" aria-label="Budget"></td><td class="n">${c.value_per_budget_rupee ?? "–"}</td>
+    <td class="rec"><span class="chip ${esc(String(c.recommendation).split(" ")[0])}">${esc(c.recommendation)}</span><br><span class="sim">${esc(c.recommendation_reason)}</span></td>
+    <td><select class="dec" aria-label="Decision">${opt(DECISIONS, c.decision)}</select></td>
+    <td><input class="dnote" value="${esc(S.camps.find((x) => x.sponsor_campaign_id === c.sponsor_campaign_id)?.decision_note || "")}" aria-label="Decision note"></td>
+    <td><button class="ghost save-c">Save</button></td></tr>`).join("")}
+  </table></div><p class="sim">*Budgets are simulated planning numbers (the source data has no spend).</p>
+  <h3 style="margin-top:22px">Add a campaign</h3>
+  <form class="inline" id="newc"><label>Name<input name="campaign_name" required></label><label>Channel<select name="channel">${opt(["introduction","email","linkedin","web_inbound","event","creator"], "introduction")}</select></label>
+  <label>Owner<select name="owner_name">${opt(owners())}</select></label><label>Budget ₹<input type="number" name="budget_inr" value="20000"></label><label>Objective<input name="objective"></label><button>Add</button></form>`;
+}
+function pipeline() {
+  const f = S.pf || { stage: "", camp: "" };
+  const rows = S.opps.filter((o) => (!f.stage || o.stage === f.stage) && (!f.camp || o.sponsor_campaign_id === f.camp));
+  $("#main").innerHTML = `<h2>Opportunity pipeline (latest version per opportunity)</h2>
+  <form class="inline" id="pfilter"><label>Stage<select name="stage"><option value="">All</option>${opt(STAGES, f.stage)}</select></label>
+  <label>Campaign<select name="camp"><option value="">All</option>${S.camps.map((c) => `<option value="${esc(c.sponsor_campaign_id)}" ${c.sponsor_campaign_id === f.camp ? "selected" : ""}>${esc(c.campaign_name)}</option>`).join("")}</select></label><span class="muted">${rows.length} shown · editing saves a new history version</span></form>
+  <div class="scroll"><table><tr><th>Opportunity</th><th>Campaign</th><th>Type</th><th>Owner</th><th>Stage</th><th class="n">Proposed ₹</th><th class="n">Confirmed ₹</th><th>Updated</th><th></th></tr>
+  ${rows.map((o) => `<tr data-id="${esc(o.opportunity_id)}"><td>${esc(o.brand_name)}<br><span class="sim">${esc(o.opportunity_id)}</span></td><td>${esc(o.originating_campaign_name)}</td><td>${esc(o.support_type)}</td><td>${esc(o.owner_name)}</td>
+    <td><select class="stg" aria-label="Stage">${opt(STAGES, o.stage)}</select></td><td class="n"><input type="number" class="pv" value="${Number(o.proposed_value_inr)}" step="5000" aria-label="Proposed value"></td>
+    <td class="n">${inr(o.confirmed_value_inr)}</td><td class="sim">${esc(String(o.effective_at).slice(0, 10))}</td><td><button class="ghost save-o">Save</button></td></tr>`).join("")}</table></div>
+  <h3 style="margin-top:22px">Add an opportunity</h3>
+  <form class="inline" id="newo"><label>Brand<select name="brand_id">${S.brands.map((b) => `<option value="${esc(b.brand_id)}">${esc(b.brand_name)} · ${esc(b.industry)}</option>`).join("")}</select></label>
+  <label>Campaign<select name="sponsor_campaign_id">${S.camps.map((c) => `<option value="${esc(c.sponsor_campaign_id)}">${esc(c.campaign_name)}</option>`).join("")}</select></label>
+  <label>Owner<select name="owner_name">${opt(owners())}</select></label><label>Proposed ₹<input type="number" name="proposed_value_inr" value="80000"></label><label>Type<select name="support_type">${opt(["cash","in_kind"], "cash")}</select></label><button>Add</button></form>`;
+}
+function bets() {
+  const total = S.inits.reduce((a, i) => a + Number(i.target_signed_inr), 0), bud = S.inits.reduce((a, i) => a + Number(i.budget_inr), 0);
+  $("#main").innerHTML = `<h2>Five bets for the Bengaluru fest (base case ${inr(total)} signed on ${inr(bud)} budget)</h2>
+  <p class="muted">Ranked by expected ₹ × confidence ÷ team-weeks. Rules come from slide 3; record spend and decisions as results come in.</p>
+  <div class="cards">${S.inits.map((i) => `<div class="card" data-id="${esc(i.initiative_id)}"><h3>#${i.rank} ${esc(i.name)}</h3><p class="sim">${esc(i.owner_name)} · linked ${esc(i.linked_campaign_id)}</p><p style="font-size:14px">${esc(i.concept)}</p>
+    <div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0"><div class="kpi"><div class="lab">Target</div><div class="big" style="font-size:24px">${inr(i.target_signed_inr)}</div><small>${i.target_deals} deals</small></div>
+    <div class="kpi"><div class="lab">Budget</div><div class="big" style="font-size:24px">${inr(i.budget_inr)}</div><small>spent ${inr(i.spent_inr)}</small></div><div class="kpi"><div class="lab">Decision</div><div class="big" style="font-size:20px">${esc(i.decision)}</div><small>${esc(i.status)}</small></div></div>
+    <div class="rules"><div><b>KPI</b>${esc(i.leading_kpi)}</div><div><b>Scale</b>${esc(i.scale_rule)}</div><div><b>Change</b>${esc(i.change_rule)}</div><div><b>Stop</b>${esc(i.stop_rule)}</div></div>
+    <form class="inline" style="margin-bottom:0"><label>Spent ₹<input type="number" class="spent" value="${Number(i.spent_inr)}" step="1000"></label><label>Decision<select class="idec">${opt(["double down","scale","test","test only","keep","change","stop"], i.decision)}</select></label>
+    <label>Status<select class="ist">${opt(["planned","active","paused","stopped","done"], i.status)}</select></label><button type="button" class="ghost save-i">Save</button></form></div>`).join("")}</div>`;
+}
+function tasks() {
+  const camps = S.camps.map((c) => c.sponsor_campaign_id);
+  $("#main").innerHTML = `<h2>Tasks and action items</h2>
+  <form class="inline" id="newt"><label>Task<input name="title" required style="min-width:240px"></label><label>Owner<select name="owner_name">${opt(owners())}</select></label><label>Due<input type="date" name="due_date"></label>
+  <label>Priority<select name="priority">${opt(["high","medium","low"], "medium")}</select></label><label>Campaign<select name="sponsor_campaign_id"><option value="">–</option>${opt(camps)}</select></label><label>Bet<select name="initiative_id"><option value="">–</option>${opt(S.inits.map((i) => i.initiative_id))}</select></label><button>Add</button></form>
+  <div class="scroll"><table><tr><th>Task</th><th>Owner</th><th>Due</th><th>Priority</th><th>Status</th><th>Links</th><th>Source</th><th></th></tr>
+  ${S.tasks.map((t) => { const late = t.status !== "done" && t.due_date && t.due_date < new Date().toISOString().slice(0, 10);
+    return `<tr data-id="${t.task_id}"><td><b>${esc(t.title)}</b>${t.notes ? `<br><span class="sim">${esc(t.notes)}</span>` : ""}</td><td><select class="town">${opt(owners(), t.owner_name)}</select></td>
+    <td style="white-space:nowrap;${late ? "color:var(--bad);font-weight:600" : ""}">${esc(t.due_date || "–")}${late ? " overdue" : ""}</td><td>${esc(t.priority)}</td><td><select class="tst">${opt(["todo","in_progress","blocked","done"], t.status)}</select></td>
+    <td class="sim">${esc([t.sponsor_campaign_id, t.initiative_id, t.opportunity_id].filter(Boolean).join(" · "))}</td><td class="sim">${t.source === "ai_copilot" ? "AI copilot" : "manual"}</td><td><button class="ghost del-t">Delete</button></td></tr>`; }).join("")}</table></div>`;
+}
+function activity() {
+  $("#main").innerHTML = `<h2>Change log</h2><p class="muted">Every edit from the app or the AI copilot is saved and logged.</p><div class="scroll"><table><tr><th>When</th><th>What</th><th>ID</th><th>Change</th><th>Via</th></tr>
+  ${S.changes.map((c) => `<tr><td class="sim" style="white-space:nowrap">${esc(new Date(c.at).toLocaleString("en-IN"))}</td><td>${esc(c.entity)}</td><td>${esc(c.entity_id)}</td><td style="overflow-wrap:anywhere">${esc(c.change)}</td><td>${esc(c.via)}</td></tr>`).join("")}</table></div>`;
+}
+async function act(fn, msg) { try { await fn(); toast(msg); await load(); } catch (e) { toast("Error: " + e.message); } }
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.tab) { S.tab = b.dataset.tab; render(); return; }
+  const tr = b.closest("[data-id]"), id = tr?.dataset.id;
+  if (b.classList.contains("save-c")) act(() => api("/campaigns/" + id, { method: "PATCH", body: { budget_inr: Number(tr.querySelector(".bud").value), decision: tr.querySelector(".dec").value, decision_note: tr.querySelector(".dnote").value } }), "Campaign saved");
+  if (b.classList.contains("save-o")) act(() => api("/opportunities/" + id, { method: "PATCH", body: { stage: tr.querySelector(".stg").value, proposed_value_inr: Number(tr.querySelector(".pv").value) } }), "Opportunity updated – analytics refreshed");
+  if (b.classList.contains("save-i")) act(() => api("/initiatives/" + id, { method: "PATCH", body: { spent_inr: Number(tr.querySelector(".spent").value), decision: tr.querySelector(".idec").value, status: tr.querySelector(".ist").value } }), "Bet saved");
+  if (b.classList.contains("del-t")) act(() => api("/tasks/" + id, { method: "DELETE" }), "Task deleted");
+});
+document.addEventListener("change", (e) => {
+  const tr = e.target.closest("tr[data-id]");
+  if (e.target.classList.contains("tst") || e.target.classList.contains("town")) act(() => api("/tasks/" + tr.dataset.id, { method: "PATCH", body: { status: tr.querySelector(".tst").value, owner_name: tr.querySelector(".town").value } }), "Task updated");
+  if (e.target.closest("#pfilter")) { const f = new FormData($("#pfilter")); S.pf = { stage: f.get("stage"), camp: f.get("camp") }; pipeline(); }
+});
+document.addEventListener("submit", (e) => {
+  const f = e.target; if (!["newc","newo","newt"].includes(f.id)) return; e.preventDefault();
+  const body = Object.fromEntries(new FormData(f)); for (const k in body) if (body[k] === "") delete body[k];
+  if (f.id === "newc") act(() => api("/campaigns", { method: "POST", body: { ...body, budget_inr: Number(body.budget_inr || 0) } }), "Campaign added");
+  if (f.id === "newo") act(() => api("/opportunities", { method: "POST", body }), "Opportunity added");
+  if (f.id === "newt") act(() => api("/tasks", { method: "POST", body }), "Task added");
+});
+$("#asof").addEventListener("change", (e) => { S.asof = e.target.value; load(); });
+$("#latest").addEventListener("click", () => { S.asof = ""; $("#asof").value = ""; load(); });
+
+// ---- chat ----
+const SUGS = ["Which campaigns should we scale or stop, and why?","Where is the biggest bottleneck in the funnel?","How far were we from the goal on 2025-03-20?","How much cash have we actually received in the bank?","Create a task for the weakest campaign's owner"];
+$("#sugs").innerHTML = SUGS.map((s) => `<button type="button">${esc(s)}</button>`).join("");
+$("#sugs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
+function md(t) {
+  const lines = esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/(^|\s)\*([^*\n]+)\*/g, "$1<i>$2</i>").split("\n");
+  let out = "", list = false, tbl = [];
+  const flushT = () => { if (!tbl.length) return; const rows = tbl.filter((r) => !/^\s*\|?\s*:?-{2,}/.test(r)).map((r) => r.replace(/^\s*\||\|\s*$/g, "").split("|").map((c) => c.trim()));
+    out += `<div class="scroll"><table>${rows.map((r, i) => `<tr>${r.map((c) => i ? `<td>${c}</td>` : `<th>${c}</th>`).join("")}</tr>`).join("")}</table></div>`; tbl = []; };
+  for (const l of lines) {
+    if (/^\s*\|.*\|\s*$/.test(l)) { if (list) { out += "</ul>"; list = false; } tbl.push(l); continue; } flushT();
+    const h = l.match(/^\s*#{1,4}\s+(.*)/); const m = l.match(/^\s*[-*•]\s+(.*)/) || l.match(/^\s*\d+\.\s+(.*)/);
+    if (m) { if (!list) { out += "<ul>"; list = true; } out += `<li>${m[1]}</li>`; continue; }
+    if (list) { out += "</ul>"; list = false; }
+    if (h) out += `<p><b>${h[1]}</b></p>`; else if (l.trim()) out += `<p>${l}</p>`;
+  }
+  flushT(); return out + (list ? "</ul>" : "");
+}
+function drawChat() {
+  $("#chatlog").innerHTML = S.chat.map((m, i) => m.role === "user" ? `<div class="msg user">${esc(m.text)}</div>` :
+    `<div class="msg">${md(m.text)}${(m.actions || []).map((a, j) => `<div class="act"><b>Proposed ${esc(a.type.replace("_", " "))}</b><pre>${esc(JSON.stringify(a.payload, null, 1))}</pre>
+      ${a.done ? `<span class="sim">${esc(a.done)}</span>` : `<div class="btns"><button class="acc" data-ok="${i}:${j}">Confirm</button><button class="ghost" data-no="${i}:${j}">Dismiss</button></div>`}</div>`).join("")}
+      ${m.trace?.length ? `<details><summary>Evidence: ${m.trace.length} data look-up(s) · ${esc(m.model || "")}</summary>${m.trace.map((t) => `<pre>${esc(t.tool)}${t.args?.query ? ": " + esc(t.args.query) : t.args?.as_of ? " as_of " + esc(t.args.as_of) : ""}${t.error ? "\n⚠ " + esc(t.error) : ""}</pre>`).join("")}</details>` : ""}</div>`).join("");
+  $("#chatlog").scrollTop = 1e9;
+}
+async function ask(q) {
+  if (!q.trim()) return; S.chat.push({ role: "user", text: q }); S.chat.push({ role: "model", text: "Analysing live data…" }); drawChat();
+  try {
+    const r = await api("/chat", { method: "POST", body: { messages: S.chat.slice(0, -1).map((m) => ({ role: m.role, text: m.text })) } });
+    S.chat[S.chat.length - 1] = { role: "model", text: r.reply || "(no answer)", actions: r.actions, trace: r.trace, model: r.model };
+  } catch (e) { S.chat[S.chat.length - 1] = { role: "model", text: "Error: " + e.message }; }
+  drawChat();
+}
+$("#chatform").addEventListener("submit", (e) => { e.preventDefault(); const q = $("#q").value; $("#q").value = ""; ask(q); });
+$("#q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#chatform").requestSubmit(); } });
+$("#chatlog").addEventListener("click", async (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const key = b.dataset.ok || b.dataset.no; if (!key) return; const [i, j] = key.split(":").map(Number); const a = S.chat[i].actions[j];
+  if (b.dataset.no) { a.done = "Dismissed"; drawChat(); return; }
+  const map = { task: "task", campaign_decision: "campaign_decision", opportunity_update: "opportunity_update" };
+  try { await api("/confirm", { method: "POST", body: { type: map[a.type], payload: a.payload } }); a.done = "✓ Saved to the management tool"; S.chat.push({ role: "user", text: `[Confirmed and saved: ${a.type} ${JSON.stringify(a.payload)}]` }); S.chat.push({ role: "model", text: "Saved. The dashboard and task list are updated." }); await load(); }
+  catch (err) { a.done = "Error: " + err.message; }
+  drawChat();
+});
+S.chat.push({ role: "model", text: "Hi! I read this app's live database (campaigns, pipeline, goals, budgets, tasks). Ask me to compare campaigns, find bottlenecks, check a past date, or turn a finding into a task." });
+drawChat(); load();
+}
+</script>
+</body>
+</html>

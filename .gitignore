@@ -1,0 +1,4 @@
+*.png
+model_output.json
+node_modules/
+.env
