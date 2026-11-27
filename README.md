@@ -7,9 +7,9 @@
 | Deliverable | Where |
 |---|---|
 | 3-slide strategy PDF | `docs/Shreysi_RISA_Growth_APM_Strategy.pdf` |
-| Live product (dashboard + campaign/task manager + AI analyst) | __LIVE_URL__ |
+| Live product (dashboard + campaign/task manager + AI analyst) | https://risa-growth-center.onrender.com |
 | API (Supabase Edge Function) | `https://vorlxrecustosrfxeczg.supabase.co/functions/v1/api` |
-| Source | this repository (`web/index.html`, `supabase/functions/api/index.ts`, `supabase/schema.sql`) |
+| Source code | https://github.com/Shreysi005/risa-growth-center (`web/index.html`, `supabase/functions/api/index.ts`, `supabase/schema.sql`) |
 
 ---
 
@@ -127,7 +127,7 @@ Test log (live endpoint):
 |---|---|---|
 | Supabase | Free | Postgres, Edge Function (Deno), pg_net for server-side tests |
 | Google AI Studio / Gemini API | Free tier key | Chatbot model |
-| Render | Free static site | Hosting `web/` |
+| Render | Free static site | Hosting `web/` (auto-deploys on every push to `main`) |
 | SheetJS (`xlsx` 0.18.5, npm) | Open source | Parsing the source workbook inside the edge function |
 | Python (pandas, Playwright) | Open source | Independent check of metrics, funnel model, slide PDF rendering, UI screenshots |
 | Claude (Anthropic) | AI assistant | Pair-built the code, SQL, model and slides. All numbers were re-verified against the source data with independent pandas scripts. |
