@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsorship Growth Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Premium blue command center. Design language from the Google Stitch concept; all data is live. */
+:root{
+  --bg:#f4f6fc;--card:#fff;--ink:#0b1c30;--ink2:#434655;--mut:#8d95a5;--line:#e2e8f5;--line2:#eef2fa;
+  --blue:#2563eb;--blue-d:#004ac6;--blue-50:#eff4ff;--blue-100:#dce9ff;--indigo:#4f46e5;--cyan:#0284c7;
+  --green:#10b981;--green-50:#ecfdf5;--amber:#f59e0b;--amber-50:#fffbeb;--red:#ef4444;--red-50:#fef2f2;
+  --sh:0 4px 20px -2px rgba(11,28,48,.05),0 1px 3px 0 rgba(11,28,48,.04);
+  --sh-h:0 12px 28px -6px rgba(37,99,235,.12),0 4px 8px -2px rgba(11,28,48,.04);
+  --glow:0 6px 20px 0 rgba(37,99,235,.28);
+  --r:18px;--side:252px;--chat:410px;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.55 "Plus Jakarta Sans",Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.15}
+h1{font-size:clamp(24px,2.4vw,32px);font-weight:800}
+h2{font-size:20px;font-weight:800}h3{font-size:16px;font-weight:700}
+.num{font-family:Inter,"Plus Jakarta Sans",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px;border-radius:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-weight:600;font-size:14px;white-space:nowrap;transition:.15s}
+.btn-p{background:linear-gradient(180deg,#3b74f0,#2563eb);color:#fff;box-shadow:var(--glow)}.btn-p:hover{background:#1d4fd8}
+.btn-s{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn-s:hover{border-color:#c3cee6;background:#fafcff}
+.btn-sm{height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+input,select,textarea{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;min-height:38px;font-size:14px;transition:.15s}
+input:hover,select:hover{border-color:#c3cee6}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* shell */
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;z-index:30}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#4f46e5);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;box-shadow:var(--glow)}
+.brand b{display:block;font-size:16px;letter-spacing:-.01em}.brand small{color:var(--mut);font-size:12.5px;font-weight:500}
+.navlab{color:var(--mut);font-size:12px;font-weight:600;padding:14px 10px 6px}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav button{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;color:var(--ink2);font-weight:600;font-size:14px;text-align:left;transition:.15s}
+.nav button:hover{background:var(--blue-50);color:var(--ink)}
+.nav button.on{background:linear-gradient(180deg,#3b74f0,#2563eb);color:#fff;box-shadow:var(--glow)}
+.nav .badge{margin-left:auto;background:var(--blue-100);color:var(--blue-d);font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px}
+.nav button.on .badge{background:rgba(255,255,255,.22);color:#fff}
+.goalcard{margin-top:auto;background:linear-gradient(160deg,#f5f8ff,#eef3ff);border:1px solid var(--line);border-radius:16px;padding:14px}
+.goalcard .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;color:var(--ink2)}
+.shell{margin-left:var(--side);transition:margin .25s}
+body.chat-open .shell{margin-right:var(--chat)}
+header.top{position:sticky;top:0;z-index:20;height:68px;display:flex;align-items:center;gap:14px;padding:0 28px;background:rgba(244,246,252,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.evpill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.snap{margin-left:auto;display:flex;align-items:center;gap:8px}
+.snap label{font-size:12.5px;color:var(--mut);font-weight:600}
+main{padding:26px 28px 70px;max-width:1500px}
+
+/* cards & bits */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:22px}
+.card.hov{transition:.2s}.card.hov:hover{box-shadow:var(--sh-h);transform:translateY(-1px)}
+.ch{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.lab{font-size:12.5px;font-weight:600;color:var(--mut)}
+.sub{color:var(--ink2);font-size:13.5px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-blue{background:var(--blue-50);color:var(--blue-d)}.p-green{background:var(--green-50);color:#047857}.p-amber{background:var(--amber-50);color:#b45309}.p-red{background:var(--red-50);color:#b91c1c}.p-grey{background:#f1f5f9;color:#475569}
+.scale{background:var(--green-50);color:#047857}.stop{background:var(--red-50);color:#b91c1c}.keep{background:#f1f5f9;color:#475569}.change{background:var(--amber-50);color:#b45309}.insufficient{background:#f1f5f9;color:#64748b}
+.bar{height:7px;background:var(--line2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3b82f6,#2563eb)}
+.bar.g i{background:linear-gradient(90deg,#34d399,#10b981)}.bar.v i{background:linear-gradient(90deg,#818cf8,#4f46e5)}.bar.a i{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.stack{display:grid;gap:20px;align-content:start}
+@media(max-width:1180px){.g2{grid-template-columns:minmax(0,1fr)}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 300px at 100% 0%,#e7efff 0%,rgba(231,239,255,0) 60%),#fff;padding:28px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:20px}
+.hero h1 .hl{background:linear-gradient(90deg,#2563eb,#4f46e5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:10px 0 0;color:var(--ink2);max-width:62ch}
+.hero .side2{display:grid;gap:12px}
+.mile{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.85)}
+.mile .row{display:flex;justify-content:space-between;font-size:12.5px;margin-top:8px;color:var(--ink2)}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:20px}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{padding:18px}
+.kpi .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:24px}
+.kpi .v{font-size:clamp(24px,2vw,30px);font-weight:700;margin:6px 0 12px}
+.kpi .v small{font-size:14px;color:var(--mut);font-weight:600;margin-left:3px}
+.kpi .foot{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);margin-top:10px}
+.kpi .foot b{color:var(--ink2);font-weight:600}
+
+/* funnel */
+.callout{display:flex;gap:12px;background:linear-gradient(180deg,#f5f8ff,#eef3ff);border:1px solid #d6e2ff;border-radius:14px;padding:14px;margin-bottom:16px}
+.callout .ic{width:36px;height:36px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none;box-shadow:var(--glow)}
+.fun{display:grid;gap:12px}
+.fun .r{display:grid;gap:7px;padding:8px 10px;border-radius:12px}
+.fun .r.worst{background:#f5f8ff;border:1px solid #d6e2ff}
+.fun .t{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600}
+.fun .n{width:22px;height:22px;border-radius:50%;background:#f1f5f9;color:var(--ink2);display:grid;place-items:center;font-size:11.5px;font-weight:700;flex:none}
+.fun .r.worst .n{background:var(--blue);color:#fff}
+.fun .t .m{margin-left:auto;display:flex;gap:12px;align-items:baseline;font-size:12.5px;color:var(--mut);font-weight:500;white-space:nowrap}
+.fun .t .m b{color:var(--ink);font-weight:700}
+.fun .bar{height:9px}
+
+/* diagnosis */
+.dx{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:13px 14px;background:#fff}
+.dx.g{border-left-color:var(--green)}.dx.r{border-left-color:var(--red)}.dx.a{border-left-color:var(--amber)}
+.dx .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:6px}
+.dx p{margin:0;font-size:13px;color:var(--ink2)}
+.dx ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:5px;font-size:13px;color:var(--ink2)}
+.dx li{display:flex;justify-content:space-between;gap:10px}.dx li b{color:var(--ink);font-weight:600}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:8px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:12px;color:var(--mut)}
+.mini b{display:block;color:#b91c1c;font-size:14px}
+
+/* chart */
+.fig{position:relative;height:250px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--ink2)}.legend i{display:inline-block;width:14px;height:3px;border-radius:3px;background:var(--blue);vertical-align:middle;margin-right:6px}
+.legend i.d{background:repeating-linear-gradient(90deg,var(--mut) 0 4px,transparent 4px 7px)}
+
+/* tables */
+.tw{overflow-x:auto;margin:0 -6px;padding:0 6px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+th{text-align:left;font-weight:600;font-size:12.5px;color:var(--mut);padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:#fafbff}
+th:first-child{border-top-left-radius:10px}th:last-child{border-top-right-radius:10px}
+td{padding:11px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tr:hover td{background:#fafcff}
+td.n,th.n{text-align:right;white-space:nowrap;font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}
+td input,td select{min-height:34px;padding:4px 8px;font-size:13.5px}td input[type=number]{width:112px;text-align:right}
+td .nm{font-weight:700}td .sm{font-size:12px;color:var(--mut)}
+.av{width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;font-weight:700;font-size:12px;background:var(--blue-50);color:var(--blue-d);margin-right:10px;flex:none}
+.who{display:flex;align-items:center}
+.seg{display:inline-flex;background:#f1f5f9;border-radius:11px;padding:3px}
+.seg button{padding:6px 12px;border-radius:9px;font-size:13px;font-weight:600;color:var(--ink2)}
+.seg button.on{background:#fff;color:var(--blue-d);box-shadow:var(--sh)}
+
+/* forms */
+.fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.fbar label{display:grid;gap:4px;font-size:12.5px;color:var(--mut);font-weight:600}
+.page-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.page-h p{margin:6px 0 0;color:var(--ink2);font-size:13.5px;max-width:80ch}
+.note{font-size:12.5px;color:var(--mut);margin-top:12px}
+
+/* bets */
+.bets{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+.bet .rk{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#3b82f6,#4f46e5);color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:var(--glow);flex:none}
+.bet .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.bet .st{background:#f8faff;border:1px solid var(--line2);border-radius:12px;padding:10px}
+.bet .st b{display:block;font-size:17px}
+.rules{display:grid;gap:7px;font-size:13px;color:var(--ink2)}
+.rules div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px}
+.rules span{font-weight:700;color:var(--ink)}
+
+/* chat */
+.chat{position:fixed;top:0;right:0;bottom:0;width:var(--chat);background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;z-index:40;transform:translateX(100%);transition:transform .25s;box-shadow:-20px 0 40px -20px rgba(11,28,48,.12)}
+body.chat-open .chat{transform:none}
+.chathead{padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+.chathead .t{display:flex;align-items:center;gap:10px}
+.bot{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#4f46e5);display:grid;place-items:center;color:#fff;box-shadow:var(--glow)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#047857;font-weight:600}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.sugs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-top:12px;padding-bottom:2px;scrollbar-width:none}.sugs::-webkit-scrollbar{display:none}
+.sugs button{flex:none;white-space:nowrap;font-size:12.5px;padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:#fafbff;color:var(--ink2);font-weight:600;text-align:left}
+.sugs button:hover{border-color:#bcd0ff;color:var(--blue-d);background:var(--blue-50)}
+#chatlog{flex:1;overflow-y:auto;padding:16px 16px 6px;background:linear-gradient(180deg,#fbfcff,#f6f8fe)}
+.msg{margin:0 0 12px;padding:12px 14px;border-radius:16px;font-size:13.5px;overflow-wrap:anywhere;background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.msg.user{background:linear-gradient(180deg,#3b74f0,#2563eb);color:#fff;border:0;margin-left:44px;border-bottom-right-radius:6px}
+.msg.ai{border-bottom-left-radius:6px}
+.msg p{margin:0 0 6px}.msg p:last-child{margin:0}.msg ul{margin:4px 0 6px;padding-left:18px}
+.msg table{font-size:12.5px;margin:6px 0}.msg th{background:#f8faff}
+.msg code{background:#f1f5f9;padding:1px 5px;border-radius:5px;font-size:12px}
+.msg details{margin-top:8px;font-size:12px;color:var(--mut)}.msg summary{cursor:pointer;font-weight:600}
+.msg pre{white-space:pre-wrap;font:11.5px/1.45 ui-monospace,Menlo,monospace;background:#0f172a;color:#cbd5e1;padding:8px 10px;border-radius:10px;margin:6px 0}
+.act{border:1.5px dashed #9db8ff;border-radius:14px;padding:10px 12px;margin-top:10px;background:#f5f8ff}
+.act .btns{display:flex;gap:8px;margin-top:8px}
+.typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--blue);opacity:.35;animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{opacity:1;transform:translateY(-2px)}}
+#chatform{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+#chatform textarea{flex:1;resize:none;height:46px;font-size:15px;border-radius:12px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;font-size:13.5px;display:none;z-index:60;box-shadow:0 10px 30px rgba(11,28,48,.25)}
+
+/* responsive */
+@media(max-width:1280px){body.chat-open .shell{margin-right:0}.chat{width:min(420px,100vw)}}
+@media(max-width:900px){
+  .side{position:static;width:auto;height:auto;flex-direction:row;align-items:center;gap:8px;padding:10px 12px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .brand{padding:0 8px 0 0}.brand small,.navlab,.goalcard{display:none}
+  .side>*{flex:none}.side::-webkit-scrollbar{display:none}.brand b{display:none}
+  .nav{flex-direction:row;flex:none}.nav button{flex:none;padding:8px 10px;white-space:nowrap}
+  .snap{margin-left:0;flex-wrap:wrap}.snap label{display:none}
+  .shell{margin-left:0}header.top{padding:0 14px;height:auto;min-height:60px;flex-wrap:wrap;padding-block:10px}main{padding:18px 14px 60px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="chat-open">
+<aside class="side">
+  <div class="brand"><div class="logo">R</div><div><b>Growth Center</b><small>RISA · Sponsorship track</small></div></div>
+  <div class="navlab">Workspace</div>
+  <nav class="nav" id="tabs"></nav>
+  <div class="navlab">Copilot</div>
+  <nav class="nav"><button id="chatToggle" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>AI Growth Analyst</button></nav>
+  <div class="goalcard" id="goalcard"></div>
+</aside>
+
+<div class="shell">
+  <header class="top">
+    <span class="evpill"><span class="dot"></span>CampusFest 2025 · fictional sponsor dataset</span>
+    <div class="snap"><label for="asof">Snapshot</label><input type="date" id="asof" min="2025-01-15" aria-label="Snapshot date (end of day IST)"><button class="btn btn-s btn-sm" id="latest" type="button">Latest</button>
+      <button class="btn btn-p btn-sm" id="askTop" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Ask analyst</button></div>
+  </header>
+  <main id="main"><div class="card">Loading live data…</div></main>
+</div>
+
+<aside class="chat" aria-label="AI Growth Analyst">
+  <div class="chathead">
+    <div class="t"><div class="bot"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></div>
+      <div style="flex:1"><h3>AI Growth Analyst <span class="pill p-blue" style="margin-left:4px">Copilot</span></h3><span class="live"><i></i>Gemini · read-only SQL on live data</span></div>
+      <button class="btn btn-s btn-sm" id="chatClose" type="button" aria-label="Close analyst">✕</button></div>
+    <div class="sugs" id="sugs"></div>
+  </div>
+  <div id="chatlog"></div>
+  <form id="chatform"><textarea id="q" placeholder="Ask about campaigns, pipeline, goals…" aria-label="Question"></textarea><button class="btn btn-p" type="submit">Send</button></form>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const API = "https://vorlxrecustosrfxeczg.supabase.co/functions/v1/api";
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr = (n) => { n = Number(n || 0); return Math.abs(n) >= 100000 ? "₹" + (n / 100000).toFixed(Math.abs(n) >= 1000000 ? 1 : 2) + "L" : "₹" + n.toLocaleString("en-IN"); };
+const pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "–";
+const pct1 = (a, b) => b ? (100 * a / b).toFixed(1) + "%" : "–";
+const STAGES = ["prospecting","contacted","proposal_sent","negotiating","partner_confirmed","lost","withdrawn"];
+const DECISIONS = ["scale","keep","change","stop"];
+const EVENT_END = new Date("2025-04-13T20:00:00+05:30");
+const S = { tab: "overview", asof: "", d: null, camps: [], opps: [], inits: [], tasks: [], team: [], brands: [], changes: [], chat: [], split: "owner" };
+const ICON = {
+  overview: '<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>',
+  campaigns: '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+  pipeline: '<path d="M3 4h18l-7 8v6l-4 2v-8z"/>',
+  bets: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  tasks: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+  activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+};
+const svg = (k) => `<svg class="i" viewBox="0 0 24 24">${ICON[k]}</svg>`;
+async function api(path, opt = {}) {
+  const r = await fetch(API + path, { ...opt, headers: { "Content-Type": "application/json" }, body: opt.body ? JSON.stringify(opt.body) : undefined });
+  const j = await r.json().catch(() => ({ error: "bad response" }));
+  if (!r.ok || j.error) throw new Error(j.error || r.status);
+  return j;
+}
+function toast(t) { const e = $("#toast"); e.textContent = t; e.style.display = "block"; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = "none", 2600); }
+async function load() {
+  try {
+    const [d, camps, opps, inits, tasks, team, changes] = await Promise.all([
+      api("/dashboard" + (S.asof ? "?as_of=" + S.asof : "")), api("/campaigns"), api("/opportunities"), api("/initiatives"), api("/tasks"), api("/team"), api("/changes")]);
+    Object.assign(S, { d, camps, opps, inits, tasks, team, changes });
+    if (!S.brands.length) S.brands = await api("/brands");
+    render();
+  } catch (e) { $("#main").innerHTML = `<div class="card"><h3>Could not load data</h3><p class="sub">${esc(e.message)}. Refresh in a moment.</p></div>`; }
+}
+const TABS = [["overview","Overview"],["campaigns","Campaigns"],["pipeline","Pipeline deals"],["bets","5 Bets strategy"],["tasks","Tasks"],["activity","Activity"]];
+function renderTabs() {
+  $("#tabs").innerHTML = TABS.map(([k, l]) => `<button type="button" data-tab="${k}" class="${S.tab === k ? "on" : ""}">${svg(k)}${l}${k === "tasks" && S.d ? `<span class="badge">${S.d.tasks.open}</span>` : ""}</button>`).join("");
+  const k = S.d.kpis, t = S.d.target || {};
+  $("#goalcard").innerHTML = `<div class="lab" style="margin-bottom:8px">Goal progress · ${esc(t.target_version || "")}</div>
+    <div class="row"><span>Partnerships</span><b class="num" style="color:var(--ink)">${k.confirmed_partnerships} / ${t.confirmed_partnerships_goal ?? "–"}</b></div>
+    <div class="bar" style="margin:6px 0 10px"><i style="width:${Math.min(100, 100 * k.confirmed_partnerships / (t.confirmed_partnerships_goal || 1))}%"></i></div>
+    <div class="row"><span>Value</span><b class="num" style="color:var(--ink)">${inr(k.confirmed_value_inr)} / ${inr(t.confirmed_value_goal_inr)}</b></div>
+    <div class="bar v" style="margin-top:6px"><i style="width:${Math.min(100, 100 * k.confirmed_value_inr / (t.confirmed_value_goal_inr || 1))}%"></i></div>
+    <div class="note" style="margin-top:8px">Value goal is a simulated planning number.</div>`;
+}
+function render() { renderTabs(); ({ overview, campaigns, pipeline, bets, tasks, activity })[S.tab](); }
+const owners = () => S.team.map((t) => t.owner_name);
+const opt = (arr, v) => arr.map((x) => `<option ${x === v ? "selected" : ""}>${esc(x)}</option>`).join("");
+const nice = (t) => esc(t).replace(/-&gt;/g, "→").replace(/&gt;=/g, "≥").replace(/&lt;=/g, "≤").replace(/\bRs\s?/g, "₹");
+const initials = (n) => String(n || "?").split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+
+function kpi(label, val, sub, pillTxt, pillCls, barPct, barCls, footL, footR) {
+  return `<div class="card hov kpi"><div class="top"><span class="lab">${label}</span>${pillTxt ? `<span class="pill ${pillCls}">${pillTxt}</span>` : ""}</div>
+    <div class="v num">${val}${sub ? `<small>${sub}</small>` : ""}</div>
+    <div class="bar ${barCls || ""}"><i style="width:${Math.max(0, Math.min(100, barPct || 0))}%"></i></div>
+    <div class="foot"><span>${footL || ""}</span><b>${footR || ""}</b></div></div>`;
+}
+function overview() {
+  const d = S.d, k = d.kpis, t = d.target || {};
+  const goalN = t.confirmed_partnerships_goal || 0, goalV = t.confirmed_value_goal_inr || 0;
+  const projected = Number(k.confirmed_value_inr) + Number(k.weighted_pipeline_inr);
+  const gap = goalN - k.confirmed_partnerships;
+  const stale = new Date(d.cutoff) > EVENT_END && Number(k.open_pipeline_inr) > 0;
+  const funnel = [["Brands researched", k.brands_in_research],["Brands contacted", k.brands_contacted],["Positive reply / intro", k.positive_brands],["Meeting held", k.meetings_held_brands],["Qualified sponsors", k.qualified_brands],["Opportunities", k.opportunities],["Reached proposal", k.proposals_reached],["Confirmed sponsors", k.confirmed_partnerships]];
+  const max = Math.max(...funnel.map((f) => f[1]), 1);
+  let worst = null;
+  funnel.forEach((f, i) => { if (i > 0 && funnel[i - 1][1] > 0) { const r = f[1] / funnel[i - 1][1]; if (!worst || r < worst.r) worst = { r, i, from: funnel[i - 1], to: f }; } });
+  const cs = d.campaigns || [];
+  const scale = cs.filter((c) => c.recommendation === "scale"), stop = cs.filter((c) => c.recommendation === "stop");
+  const stopOpps = stop.reduce((a, c) => a + Number(c.opportunities), 0), stopBrands = stop.reduce((a, c) => a + Number(c.brands_touched), 0);
+  const status = gap <= 0 ? ["On target", "p-green"] : gap <= 4 ? ["Behind goal", "p-amber"] : ["Off track", "p-red"];
+  $("#main").innerHTML = `
+  <section class="card hero">
+    <div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px"><span class="pill ${status[1]}">${status[0]}</span><span class="lab">Snapshot: ${d.as_of === "latest" ? "latest data" : esc(d.as_of) + " end of day IST"} · ${esc(t.target_version || "")}</span></div>
+      <h1>${gap > 0 ? `${gap} partnership${gap > 1 ? "s" : ""} short of the goal` : "Partnership goal reached"}<br><span class="hl">${k.confirmed_partnerships} of ${goalN} confirmed (${pct1(k.confirmed_partnerships, goalN)})</span></h1>
+      <p>Confirmed ${inr(k.confirmed_value_inr)} plus a weighted pipeline of ${inr(k.weighted_pipeline_inr)} projects to <b>${inr(projected)}</b> against the ${inr(goalV)} value goal${projected >= goalV ? ", so the value goal is reachable if open deals close at historical rates." : `, a gap of ${inr(goalV - projected)}.`}${stale ? " The fest has ended, so open pipeline is stale." : ""}</p>
+    </div>
+    <div class="side2">
+      <div class="mile"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lab">Partnership milestone</span><span class="pill p-blue num">${k.confirmed_partnerships} / ${goalN}</span></div>
+        <div class="bar" style="margin-top:10px;height:9px"><i style="width:${Math.min(100, 100 * k.confirmed_partnerships / (goalN || 1))}%"></i></div>
+        <div class="row"><span class="num">${inr(k.confirmed_value_inr)} confirmed</span><b class="num" style="color:${gap > 0 ? "#b45309" : "#047857"}">${gap > 0 ? "−" + gap + " to goal" : "goal met"}</b></div></div>
+      <div class="acts"><button class="btn btn-p" type="button" data-ask="Why are we short of the partnerships goal, and what should we do first?">Ask the analyst why</button><button class="btn btn-s" type="button" data-tab="campaigns">Review campaigns</button></div>
+    </div>
+  </section>
+
+  <section class="kpis">
+    ${kpi("Confirmed value", inr(k.confirmed_value_inr), "", pct1(k.confirmed_value_inr, goalV), "p-blue", 100 * k.confirmed_value_inr / (goalV || 1), "", "Goal (simulated)", inr(goalV))}
+    ${kpi("Confirmed deals", k.confirmed_partnerships, " / " + goalN, gap > 0 ? "−" + gap + " gap" : "Met", gap > 0 ? "p-amber" : "p-green", 100 * k.confirmed_partnerships / (goalN || 1), "", "Lost or withdrawn", k.lost_or_withdrawn)}
+    ${kpi("Qualified brands", k.qualified_brands, " / " + (t.qualified_brands_goal ?? "–"), k.qualified_brands >= (t.qualified_brands_goal || 0) ? "+" + (k.qualified_brands - t.qualified_brands_goal) + " over" : (k.qualified_brands - t.qualified_brands_goal) + " short", k.qualified_brands >= (t.qualified_brands_goal || 0) ? "p-green" : "p-amber", 100 * k.qualified_brands / (t.qualified_brands_goal || 1), "g", "Latest status per brand", "")}
+    ${kpi("Weighted pipeline", inr(k.weighted_pipeline_inr), "", pct1(k.weighted_pipeline_inr, k.open_pipeline_inr) + " of face", "p-blue", 100 * k.weighted_pipeline_inr / (k.open_pipeline_inr || 1), "v", inr(k.open_pipeline_inr) + " face value", "stage-weighted")}
+    ${kpi("Projected total", inr(projected), "", pct1(projected, goalV), projected >= goalV ? "p-green" : "p-amber", 100 * projected / (goalV || 1), "g", "Confirmed + weighted", "")}
+    ${kpi("Cash vs in-kind", inr(k.confirmed_cash_type_inr), " / " + inr(k.confirmed_in_kind_inr), pct1(k.confirmed_cash_type_inr, k.confirmed_value_inr) + " cash", "p-blue", 100 * k.confirmed_cash_type_inr / (k.confirmed_value_inr || 1), "", "Reported, not bank receipts", "")}
+  </section>
+
+  <section class="grid g2">
+    <div class="stack">
+      <div class="card">
+        <div class="ch"><div><div class="lab">Deal progression · distinct brands and opportunities</div><h2 style="margin-top:4px">Sponsor conversion funnel</h2></div><span class="pill p-blue num">${k.brands_in_research} brands</span></div>
+        ${worst ? `<div class="callout"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+          <div><b>Biggest drop-off: ${esc(worst.from[0])} → ${esc(worst.to[0])}</b><div class="sub">${worst.from[1] - worst.to[1]} of ${worst.from[1]} fell out at this step (${Math.round(100 * (1 - worst.r))}% loss). Ask the analyst which channels cause it.</div></div></div>` : ""}
+        <div class="fun">${funnel.map((f, i) => `<div class="r ${worst && worst.i === i ? "worst" : ""}"><div class="t"><span class="n">${i + 1}</span>${f[0]}<span class="m">${i ? `<span>${pct(f[1], funnel[i - 1][1])} step</span>` : ""}<b class="num">${f[1]}</b></span></div><div class="bar ${i === funnel.length - 1 ? "g" : ""}"><i style="width:${Math.max(1, 100 * f[1] / max)}%"></i></div></div>`).join("")}</div>
+      </div>
+      <div class="card">
+        <div class="ch"><div><div class="lab">Pacing trajectory</div><h2 style="margin-top:4px">Weekly confirmed partnerships vs goal</h2></div><div class="legend"><span><i></i>Confirmed</span><span><i class="d"></i>Goal</span></div></div>
+        <div class="fig" id="trend"></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <div class="ch"><div><div class="lab">Computed from live data</div><h2 style="margin-top:4px">Executive diagnosis</h2></div><span class="pill ${projected >= goalV ? "p-green" : "p-amber"}">${projected >= goalV ? "Value goal feasible" : "Value gap"}</span></div>
+        <div class="stack" style="gap:12px">
+          <div class="dx g"><div class="h">Channels to scale<span class="pill p-green">${scale.length} campaigns</span></div>
+            <ul>${scale.map((c) => `<li><span><b>${esc(c.campaign_name)}</b></span><span class="num">${c.confirmed}/${c.opportunities} won · ${inr(c.confirmed_value_inr)}</span></li>`).join("") || "<li>None yet</li>"}</ul></div>
+          <div class="dx r"><div class="h">Channels to stop or redesign<span class="pill p-red">0 confirmed</span></div>
+            <div class="minis">${stop.map((c) => `<div class="mini">${esc(c.campaign_name)}<b class="num">0 / ${c.opportunities}</b></div>`).join("") || '<div class="mini">None</div>'}</div>
+            ${stop.length ? `<p style="margin-top:8px">${stopBrands} brands and ${stopOpps} opportunities produced no confirmed sponsor. Move owner time to the channels above.</p>` : ""}</div>
+          ${stale ? `<div class="dx a"><div class="h">Stale pipeline alert<span class="pill p-amber num">${inr(k.open_pipeline_inr)}</span></div><p>The fest ended on 13 Apr 2025, but ${d.stages.filter((s) => ["prospecting","contacted","proposal_sent","negotiating"].includes(s.stage)).reduce((a, s) => a + s.n, 0)} opportunities are still open. Close them as lost, or re-qualify them as early-bird leads for the next fest.</p></div>` : ""}
+          <div class="dx"><div class="h">Goal feasibility<span class="pill p-blue num">${inr(projected)}</span></div><p>Confirmed ${inr(k.confirmed_value_inr)} + weighted ${inr(k.weighted_pipeline_inr)} vs the ${inr(goalV)} goal (simulated). Weights are 2025 stage-to-win rates.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div><div class="lab">Execution capacity</div><h2 style="margin-top:4px">Distribution</h2></div><div class="seg"><button type="button" data-split="owner" class="${S.split === "owner" ? "on" : ""}">By owner</button><button type="button" data-split="industry" class="${S.split === "industry" ? "on" : ""}">By industry</button></div></div>
+        <div class="tw">${S.split === "owner" ? `<table><tr><th>Owner</th><th class="n">Opps</th><th class="n">Won</th><th class="n">Value</th><th>Win rate</th></tr>
+          ${(d.owners || []).map((o) => `<tr><td><div class="who"><span class="av">${esc(initials(o.owner_name))}</span><span class="nm">${esc(o.owner_name)}</span></div></td><td class="n">${o.opportunities}</td><td class="n">${o.confirmed}</td><td class="n">${inr(o.confirmed_inr)}</td><td style="min-width:110px"><div class="bar g"><i style="width:${100 * o.confirmed / (o.opportunities || 1)}%"></i></div><div class="sm num">${pct(o.confirmed, o.opportunities)}</div></td></tr>`).join("")}</table>`
+          : `<table><tr><th>Industry</th><th class="n">Opps</th><th class="n">Won</th><th class="n">Value</th></tr>${(d.industries || []).map((o) => `<tr><td class="nm">${esc(o.industry)}</td><td class="n">${o.opportunities}</td><td class="n">${o.confirmed}</td><td class="n">${inr(o.confirmed_inr)}</td></tr>`).join("")}</table>`}</div>
+      </div>
+    </div>
+  </section>
+  <p class="note">Confirmed value is a reported amount, not cash received. Budgets and value goals are simulated planning numbers; everything else comes from the RISA sponsor dataset (de-duplicated, latest version per record).</p>`;
+  drawTrend();
+}
+function drawTrend() {
+  const box = $("#trend"); if (!box) return;
+  const pts = S.d.trend || [], goal = S.d.target?.confirmed_partnerships_goal || 0;
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight, pl = 34, pr = 14, pt = 18, pb = 30, maxY = Math.max(goal, ...pts.map((x) => x.confirmed), 1) * 1.08;
+    const X = (i) => pl + (W - pl - pr) * i / Math.max(1, pts.length - 1), Y = (v) => H - pb - (H - pt - pb) * v / maxY;
+    const line = pts.map((x, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(x.confirmed).toFixed(1)}`).join("");
+    const grid = [0, .25, .5, .75, 1].map((f) => { const v = Math.round(maxY * f); return `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef2fa"/><text x="${pl - 8}" y="${Y(v) + 4}" font-size="11" text-anchor="end" fill="#8d95a5">${v}</text>`; }).join("");
+    const step = W < 520 ? 4 : 2;
+    const labs = pts.map((x, i) => ((i % step === 0 && i < pts.length - step + 1) || i === pts.length - 1) ? `<text x="${X(i)}" y="${H - 8}" font-size="11" text-anchor="middle" fill="#8d95a5">${new Date(x.week_end).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</text>` : "").join("");
+    const last = pts[pts.length - 1];
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb" stop-opacity=".22"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs>${grid}
+      <line x1="${pl}" x2="${W - pr}" y1="${Y(goal)}" y2="${Y(goal)}" stroke="#8d95a5" stroke-dasharray="5 4"/><text x="${W - pr}" y="${Y(goal) - 6}" font-size="11.5" font-weight="600" text-anchor="end" fill="#434655">Goal ${goal}</text>
+      ${pts.length ? `<path d="${line} L${X(pts.length - 1)},${Y(0)} L${X(0)},${Y(0)}Z" fill="url(#ga)"/><path d="${line}" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round"/>
+      ${pts.map((x, i) => `<circle cx="${X(i)}" cy="${Y(x.confirmed)}" r="3" fill="#fff" stroke="#2563eb" stroke-width="2"/>`).join("")}
+      <g transform="translate(${Math.min(X(pts.length - 1), W - 70)},${Y(last.confirmed) - 30})"><rect x="-44" y="0" width="88" height="22" rx="7" fill="#2563eb"/><text x="0" y="15" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">${last.confirmed} confirmed</text></g>` : ""}${labs}</svg>`;
+  };
+  draw(); if (window._ro) window._ro.disconnect(); window._ro = new ResizeObserver(draw); window._ro.observe(box);
+}
+function pageHead(title, text, right = "") { return `<div class="page-h"><div><h1>${title}</h1><p>${text}</p></div>${right}</div>`; }
+function campaigns() {
+  const cs = S.d.campaigns || [];
+  $("#main").innerHTML = pageHead("Campaign performance and decisions", "Data rule: stop if ≥5 opportunities and 0 confirmed · scale if win rate ≥50% · keep 25–50% · change below 25%. The owner records the final decision.") + `
+  <div class="card"><div class="tw"><table><tr><th>Campaign</th><th class="n">Brands</th><th class="n">Positive</th><th class="n">Meetings</th><th class="n">Qualified</th><th class="n">Opps</th><th class="n">Won</th><th class="n">Win %</th><th class="n">Value</th><th class="n">Weighted open</th><th class="n">Budget*</th><th class="n">₹ per ₹1</th><th>Data says</th><th>Decision</th><th>Note</th><th></th></tr>
+  ${cs.map((c) => `<tr data-id="${esc(c.sponsor_campaign_id)}"><td style="min-width:190px"><div class="nm">${esc(c.campaign_name)}</div><div class="sm">${esc(c.channel)} · ${esc(c.owner_name)}</div></td>
+    <td class="n">${c.brands_touched}</td><td class="n">${c.positive_brands}</td><td class="n">${c.meetings_held_brands}</td><td class="n">${c.qualified_brands}</td><td class="n">${c.opportunities}</td><td class="n"><b>${c.confirmed}</b></td>
+    <td class="n">${c.opp_win_rate == null ? "–" : Math.round(c.opp_win_rate * 100) + "%"}</td><td class="n">${inr(c.confirmed_value_inr)}</td><td class="n">${inr(c.weighted_pipeline_inr)}</td>
+    <td class="n"><input type="number" class="bud" value="${Number(c.budget_inr)}" step="5000" aria-label="Budget"></td><td class="n">${c.value_per_budget_rupee ?? "–"}</td>
+    <td style="min-width:170px"><span class="pill ${esc(String(c.recommendation).split(" ")[0])}">${esc(c.recommendation)}</span><div class="sm" style="margin-top:4px">${esc(c.recommendation_reason)}</div></td>
+    <td><select class="dec" aria-label="Decision">${opt(DECISIONS, c.decision)}</select></td>
+    <td><input class="dnote" style="min-width:160px" value="${esc(S.camps.find((x) => x.sponsor_campaign_id === c.sponsor_campaign_id)?.decision_note || "")}" aria-label="Decision note"></td>
+    <td><button class="btn btn-s btn-sm save-c" type="button">Save</button></td></tr>`).join("")}
+  </table></div><p class="note">*Budgets are simulated planning numbers (the source data has no spend).</p></div>
+  <div class="card" style="margin-top:20px"><h3 style="margin-bottom:12px">Add a campaign</h3>
+  <form class="fbar" id="newc"><label>Name<input name="campaign_name" required></label><label>Channel<select name="channel">${opt(["introduction","email","linkedin","web_inbound","event","creator"], "introduction")}</select></label>
+  <label>Owner<select name="owner_name">${opt(owners())}</select></label><label>Budget ₹<input type="number" name="budget_inr" value="20000"></label><label>Objective<input name="objective"></label><button class="btn btn-p" type="submit">Add campaign</button></form></div>`;
+}
+function pipeline() {
+  const f = S.pf || { stage: "", camp: "" };
+  const rows = S.opps.filter((o) => (!f.stage || o.stage === f.stage) && (!f.camp || o.sponsor_campaign_id === f.camp));
+  const stageCls = { partner_confirmed: "p-green", lost: "p-red", withdrawn: "p-red", negotiating: "p-blue", proposal_sent: "p-blue" };
+  $("#main").innerHTML = pageHead("Pipeline deals", "Latest version of every opportunity. Saving a change writes a new history version, so the analytics update and past snapshots stay intact.") + `
+  <div class="card"><form class="fbar" id="pfilter" style="margin-bottom:14px"><label>Stage<select name="stage"><option value="">All stages</option>${opt(STAGES, f.stage)}</select></label>
+  <label>Campaign<select name="camp"><option value="">All campaigns</option>${S.camps.map((c) => `<option value="${esc(c.sponsor_campaign_id)}" ${c.sponsor_campaign_id === f.camp ? "selected" : ""}>${esc(c.campaign_name)}</option>`).join("")}</select></label><span class="pill p-grey num" style="margin-bottom:8px">${rows.length} shown</span></form>
+  <div class="tw"><table><tr><th>Opportunity</th><th>Campaign</th><th>Type</th><th>Owner</th><th>Stage</th><th class="n">Proposed ₹</th><th class="n">Confirmed ₹</th><th>Updated</th><th></th></tr>
+  ${rows.map((o) => `<tr data-id="${esc(o.opportunity_id)}"><td><div class="nm">${esc(o.brand_name)}</div><div class="sm">${esc(o.opportunity_id)}</div></td><td>${esc(o.originating_campaign_name)}</td><td><span class="pill ${o.support_type === "cash" ? "p-blue" : "p-grey"}">${esc(o.support_type)}</span></td><td>${esc(o.owner_name)}</td>
+    <td><select class="stg" aria-label="Stage">${opt(STAGES, o.stage)}</select></td><td class="n"><input type="number" class="pv" value="${Number(o.proposed_value_inr)}" step="5000" aria-label="Proposed value"></td>
+    <td class="n">${o.stage === "partner_confirmed" ? `<span class="pill ${stageCls.partner_confirmed} num">${inr(o.confirmed_value_inr)}</span>` : inr(o.confirmed_value_inr)}</td><td class="sm">${esc(String(o.effective_at).slice(0, 10))}</td><td><button class="btn btn-s btn-sm save-o" type="button">Save</button></td></tr>`).join("")}</table></div></div>
+  <div class="card" style="margin-top:20px"><h3 style="margin-bottom:12px">Add an opportunity</h3>
+  <form class="fbar" id="newo"><label>Brand<select name="brand_id">${S.brands.map((b) => `<option value="${esc(b.brand_id)}">${esc(b.brand_name)} · ${esc(b.industry)}</option>`).join("")}</select></label>
+  <label>Campaign<select name="sponsor_campaign_id">${S.camps.map((c) => `<option value="${esc(c.sponsor_campaign_id)}">${esc(c.campaign_name)}</option>`).join("")}</select></label>
+  <label>Owner<select name="owner_name">${opt(owners())}</select></label><label>Proposed ₹<input type="number" name="proposed_value_inr" value="80000"></label><label>Type<select name="support_type">${opt(["cash","in_kind"], "cash")}</select></label><button class="btn btn-p" type="submit">Add opportunity</button></form></div>`;
+}
+function bets() {
+  const total = S.inits.reduce((a, i) => a + Number(i.target_signed_inr), 0), bud = S.inits.reduce((a, i) => a + Number(i.budget_inr), 0), spent = S.inits.reduce((a, i) => a + Number(i.spent_inr), 0);
+  $("#main").innerHTML = pageHead("5 Bets strategy · Bengaluru fest", "Ranked by expected ₹ × confidence ÷ team-weeks. Record spend and decisions as results come in; the scale / change / stop lines come from slide 3.",
+    `<div style="display:flex;gap:10px;flex-wrap:wrap"><span class="pill p-blue num">Base target ${inr(total)}</span><span class="pill p-grey num">Budget ${inr(bud)} · spent ${inr(spent)}</span></div>`) + `
+  <div class="bets">${S.inits.map((i) => `<div class="card hov bet" data-id="${esc(i.initiative_id)}">
+    <div style="display:flex;gap:12px;align-items:flex-start"><div class="rk">${i.rank}</div><div style="flex:1"><h3>${esc(i.name)}</h3><div class="sm" style="color:var(--mut);font-size:12.5px">${esc(i.owner_name)} · linked ${esc(i.linked_campaign_id)}</div></div><span class="pill ${/double|scale/.test(i.decision) ? "p-green" : /stop/.test(i.decision) ? "p-red" : "p-grey"}">${esc(i.decision)}</span></div>
+    <p class="sub" style="margin:12px 0 0">${nice(i.concept)}</p>
+    <div class="stats"><div class="st"><span class="lab">Target</span><b class="num">${inr(i.target_signed_inr)}</b><span class="sm" style="font-size:12px;color:var(--mut)">${i.target_deals} deals</span></div>
+      <div class="st"><span class="lab">Budget</span><b class="num">${inr(i.budget_inr)}</b><span style="font-size:12px;color:var(--mut)">spent ${inr(i.spent_inr)}</span></div>
+      <div class="st"><span class="lab">Status</span><b>${esc(i.status)}</b><div class="bar" style="margin-top:6px"><i style="width:${Math.min(100, 100 * i.spent_inr / (i.budget_inr || 1))}%"></i></div></div></div>
+    <div class="rules"><div><span>KPI</span>${nice(i.leading_kpi)}</div><div><span>Scale</span>${nice(i.scale_rule)}</div><div><span>Change</span>${nice(i.change_rule)}</div><div><span>Stop</span>${nice(i.stop_rule)}</div></div>
+    <div class="fbar" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line2)"><label>Spent ₹<input type="number" class="spent" value="${Number(i.spent_inr)}" step="1000" style="width:110px"></label><label>Decision<select class="idec">${opt(["double down","scale","test","test only","keep","change","stop"], i.decision)}</select></label>
+    <label>Status<select class="ist">${opt(["planned","active","paused","stopped","done"], i.status)}</select></label><button type="button" class="btn btn-s btn-sm save-i">Save</button></div></div>`).join("")}</div>`;
+}
+function tasks() {
+  const camps = S.camps.map((c) => c.sponsor_campaign_id), today = new Date().toISOString().slice(0, 10);
+  const pr = { high: "p-red", medium: "p-amber", low: "p-grey" };
+  $("#main").innerHTML = pageHead("Tasks and action items", "Owners, deadlines and links to campaigns or bets. Tasks created by the AI copilot are tagged after you confirm them.",
+    `<div style="display:flex;gap:8px"><span class="pill p-blue num">${S.d.tasks.open} open</span><span class="pill ${S.d.tasks.overdue ? "p-red" : "p-grey"} num">${S.d.tasks.overdue} overdue</span><span class="pill p-green num">${S.d.tasks.done} done</span></div>`) + `
+  <div class="card" style="margin-bottom:20px"><form class="fbar" id="newt"><label>Task<input name="title" required style="min-width:260px"></label><label>Owner<select name="owner_name">${opt(owners())}</select></label><label>Due<input type="date" name="due_date"></label>
+  <label>Priority<select name="priority">${opt(["high","medium","low"], "medium")}</select></label><label>Campaign<select name="sponsor_campaign_id"><option value="">–</option>${opt(camps)}</select></label><label>Bet<select name="initiative_id"><option value="">–</option>${opt(S.inits.map((i) => i.initiative_id))}</select></label><button class="btn btn-p" type="submit">Add task</button></form></div>
+  <div class="card"><div class="tw"><table><tr><th>Task</th><th>Owner</th><th>Due</th><th>Priority</th><th>Status</th><th>Links</th><th>Source</th><th></th></tr>
+  ${S.tasks.map((t) => { const late = t.status !== "done" && t.due_date && t.due_date < today;
+    return `<tr data-id="${t.task_id}"><td style="min-width:240px"><div class="nm">${esc(t.title)}</div>${t.notes ? `<div class="sm">${esc(t.notes)}</div>` : ""}</td><td><select class="town">${opt(owners(), t.owner_name)}</select></td>
+    <td class="num" style="white-space:nowrap">${esc(t.due_date || "–")}${late ? ' <span class="pill p-red">overdue</span>' : ""}</td><td><span class="pill ${pr[t.priority] || "p-grey"}">${esc(t.priority)}</span></td><td><select class="tst">${opt(["todo","in_progress","blocked","done"], t.status)}</select></td>
+    <td class="sm">${esc([t.sponsor_campaign_id, t.initiative_id, t.opportunity_id].filter(Boolean).join(" · "))}</td><td>${t.source === "ai_copilot" ? '<span class="pill p-blue">AI copilot</span>' : '<span class="pill p-grey">manual</span>'}</td><td><button class="btn btn-s btn-sm del-t" type="button">Delete</button></td></tr>`; }).join("")}</table></div></div>`;
+}
+function activity() {
+  $("#main").innerHTML = pageHead("Activity log", "Every edit from the app or the AI copilot is saved and logged.") + `<div class="card"><div class="tw"><table><tr><th>When</th><th>What</th><th>ID</th><th>Change</th><th>Via</th></tr>
+  ${S.changes.map((c) => `<tr><td class="sm" style="white-space:nowrap">${esc(new Date(c.at).toLocaleString("en-IN"))}</td><td><span class="pill p-grey">${esc(c.entity)}</span></td><td class="num">${esc(c.entity_id)}</td><td style="overflow-wrap:anywhere;font-size:13px">${esc(c.change)}</td><td><span class="pill ${c.via === "ai_copilot" ? "p-blue" : "p-grey"}">${esc(c.via)}</span></td></tr>`).join("")}</table></div></div>`;
+}
+async function act(fn, msg) { try { await fn(); toast(msg); await load(); } catch (e) { toast("Error: " + e.message); } }
+function openChat(open = true) { document.body.classList.toggle("chat-open", open); try { localStorage.setItem("gc_chat", open ? "1" : "0"); } catch (e) {} }
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.tab) { S.tab = b.dataset.tab; render(); window.scrollTo({ top: 0 }); return; }
+  if (b.dataset.split) { S.split = b.dataset.split; overview(); return; }
+  if (b.dataset.ask) { openChat(true); ask(b.dataset.ask); return; }
+  const tr = b.closest("[data-id]"), id = tr?.dataset.id;
+  if (b.classList.contains("save-c")) act(() => api("/campaigns/" + id, { method: "PATCH", body: { budget_inr: Number(tr.querySelector(".bud").value), decision: tr.querySelector(".dec").value, decision_note: tr.querySelector(".dnote").value } }), "Campaign saved");
+  if (b.classList.contains("save-o")) act(() => api("/opportunities/" + id, { method: "PATCH", body: { stage: tr.querySelector(".stg").value, proposed_value_inr: Number(tr.querySelector(".pv").value) } }), "Opportunity updated, analytics refreshed");
+  if (b.classList.contains("save-i")) act(() => api("/initiatives/" + id, { method: "PATCH", body: { spent_inr: Number(tr.querySelector(".spent").value), decision: tr.querySelector(".idec").value, status: tr.querySelector(".ist").value } }), "Bet saved");
+  if (b.classList.contains("del-t")) act(() => api("/tasks/" + id, { method: "DELETE" }), "Task deleted");
+});
+document.addEventListener("change", (e) => {
+  const tr = e.target.closest("tr[data-id]");
+  if (e.target.classList.contains("tst") || e.target.classList.contains("town")) act(() => api("/tasks/" + tr.dataset.id, { method: "PATCH", body: { status: tr.querySelector(".tst").value, owner_name: tr.querySelector(".town").value } }), "Task updated");
+  if (e.target.closest("#pfilter")) { const f = new FormData($("#pfilter")); S.pf = { stage: f.get("stage"), camp: f.get("camp") }; pipeline(); }
+});
+document.addEventListener("submit", (e) => {
+  const f = e.target; if (!["newc","newo","newt"].includes(f.id)) return; e.preventDefault();
+  const body = Object.fromEntries(new FormData(f)); for (const k in body) if (body[k] === "") delete body[k];
+  if (f.id === "newc") act(() => api("/campaigns", { method: "POST", body: { ...body, budget_inr: Number(body.budget_inr || 0) } }), "Campaign added");
+  if (f.id === "newo") act(() => api("/opportunities", { method: "POST", body }), "Opportunity added");
+  if (f.id === "newt") act(() => api("/tasks", { method: "POST", body }), "Task added");
+});
+$("#asof").addEventListener("change", (e) => { S.asof = e.target.value; load(); });
+$("#latest").addEventListener("click", () => { S.asof = ""; $("#asof").value = ""; load(); });
+$("#chatToggle").addEventListener("click", () => openChat(!document.body.classList.contains("chat-open")));
+$("#askTop").addEventListener("click", () => { openChat(true); $("#q").focus(); });
+$("#chatClose").addEventListener("click", () => openChat(false));
+try { if (localStorage.getItem("gc_chat") === "0" || innerWidth < 1280) document.body.classList.remove("chat-open"); } catch (e) {}
+
+// ---- chat ----
+const SUGS = ["Which campaigns should we scale or stop?","Where is the biggest funnel bottleneck?","How far from goal were we on 2025-03-20?","How much cash has reached our bank?","Create a task for the weakest campaign's owner"];
+$("#sugs").innerHTML = SUGS.map((s) => `<button type="button">${esc(s)}</button>`).join("");
+$("#sugs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
+function md(t) {
+  const lines = esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/(^|\s)\*([^*\n]+)\*/g, "$1<i>$2</i>").split("\n");
+  let out = "", list = false, tbl = [];
+  const flushT = () => { if (!tbl.length) return; const rows = tbl.filter((r) => !/^\s*\|?\s*:?-{2,}/.test(r)).map((r) => r.replace(/^\s*\||\|\s*$/g, "").split("|").map((c) => c.trim()));
+    out += `<div class="tw"><table>${rows.map((r, i) => `<tr>${r.map((c) => i ? `<td>${c}</td>` : `<th>${c}</th>`).join("")}</tr>`).join("")}</table></div>`; tbl = []; };
+  for (const l of lines) {
+    if (/^\s*\|.*\|\s*$/.test(l)) { if (list) { out += "</ul>"; list = false; } tbl.push(l); continue; } flushT();
+    const h = l.match(/^\s*#{1,4}\s+(.*)/); const m = l.match(/^\s*[-*•]\s+(.*)/) || l.match(/^\s*\d+\.\s+(.*)/);
+    if (m) { if (!list) { out += "<ul>"; list = true; } out += `<li>${m[1]}</li>`; continue; }
+    if (list) { out += "</ul>"; list = false; }
+    if (h) out += `<p><b>${h[1]}</b></p>`; else if (l.trim()) out += `<p>${l}</p>`;
+  }
+  flushT(); return out + (list ? "</ul>" : "");
+}
+function drawChat() {
+  $("#chatlog").innerHTML = S.chat.map((m, i) => m.role === "user" ? `<div class="msg user">${esc(m.text)}</div>` : m.pending ? `<div class="msg ai"><span class="typing"><i></i><i></i><i></i></span> <span class="sm" style="color:var(--mut)">Analysing live data…</span></div>` :
+    `<div class="msg ai">${md(m.text)}${(m.actions || []).map((a, j) => `<div class="act"><b>Proposed ${esc(a.type.replace("_", " "))}</b><pre>${esc(JSON.stringify(a.payload, null, 1))}</pre>
+      ${a.done ? `<span class="sm" style="color:var(--mut)">${esc(a.done)}</span>` : `<div class="btns"><button class="btn btn-p btn-sm" type="button" data-ok="${i}:${j}">Confirm</button><button class="btn btn-s btn-sm" type="button" data-no="${i}:${j}">Dismiss</button></div>`}</div>`).join("")}
+      ${m.trace?.length ? `<details><summary>Evidence: ${m.trace.filter((t) => t.tool !== "model_restart").length} data look-up(s) · ${esc(m.model || "")}</summary>${m.trace.filter((t) => t.tool !== "model_restart").map((t) => `<pre>${esc(t.tool)}${t.args?.query ? ": " + esc(t.args.query) : t.args?.as_of ? " as_of " + esc(t.args.as_of) : ""}${t.error ? "\n⚠ " + esc(t.error) : ""}</pre>`).join("")}</details>` : ""}</div>`).join("");
+  $("#chatlog").scrollTop = 1e9;
+}
+async function ask(q) {
+  if (!q.trim()) return; S.chat.push({ role: "user", text: q }); S.chat.push({ role: "model", text: "", pending: true }); drawChat();
+  try {
+    const r = await api("/chat", { method: "POST", body: { messages: S.chat.slice(0, -1).filter((m) => !m.pending).map((m) => ({ role: m.role, text: m.text })) } });
+    S.chat[S.chat.length - 1] = { role: "model", text: r.reply || "(no answer)", actions: r.actions, trace: r.trace, model: r.model };
+  } catch (e) { S.chat[S.chat.length - 1] = { role: "model", text: "Error: " + e.message }; }
+  drawChat();
+}
+$("#chatform").addEventListener("submit", (e) => { e.preventDefault(); const q = $("#q").value; $("#q").value = ""; ask(q); });
+$("#q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#chatform").requestSubmit(); } });
+$("#chatlog").addEventListener("click", async (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const key = b.dataset.ok || b.dataset.no; if (!key) return; const [i, j] = key.split(":").map(Number); const a = S.chat[i].actions[j];
+  if (b.dataset.no) { a.done = "Dismissed"; drawChat(); return; }
+  try { await api("/confirm", { method: "POST", body: { type: a.type, payload: a.payload } }); a.done = "✓ Saved to the management tool"; S.chat.push({ role: "user", text: `[Confirmed and saved: ${a.type} ${JSON.stringify(a.payload)}]` }); S.chat.push({ role: "model", text: "Saved. The dashboard and task list are updated." }); await load(); }
+  catch (err) { a.done = "Error: " + err.message; }
+  drawChat();
+});
+S.chat.push({ role: "model", text: "Hi! I read this app's **live database**: campaigns, pipeline, goals, budgets and tasks. Ask me to compare campaigns, find bottlenecks, check a past date, or turn a finding into a task." });
+drawChat(); load();
+}
+</script>
+</body>
+</html>
